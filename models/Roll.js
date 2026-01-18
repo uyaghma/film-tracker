@@ -12,7 +12,6 @@ const rollSchema = new mongoose.Schema({
   },
   unloadDate: {
     type: Date,
-    required: true,
   },
   developedBy: {
     type: String,
