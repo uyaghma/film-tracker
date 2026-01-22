@@ -10,21 +10,20 @@ const lensSchema = new mongoose.Schema({
     required: true,
   },
   minFocalLength: {
-    type: Number,
-  },
-  maxFocalLength: {
-    type: Number,
+    type: String,
     required: true,
   },
-  minAperture: {
-    type: Number,
+  maxFocalLength: {
+    type: String,
+    required: true,
   },
-  maxAperture: {
-    type: Number,
+  fStop: {
+    type: String,
     required: true,
   },
   type: {
     type: String,
+    required: true,
   },
 });
 

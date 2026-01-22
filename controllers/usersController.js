@@ -11,7 +11,7 @@ const getAllUsers = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "No users found" });
   }
 
-  res.status(200).json(users);
+  res.status(200).json({ data: users });
 });
 
 // @desc Get a single user by Id
@@ -29,7 +29,7 @@ const getUserById = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: "User not found" });
   }
 
-  res.status(200).json(user);
+  res.status(200).json({ data: user });
 });
 
 // @desc Get a single user by username
@@ -47,7 +47,7 @@ const getUserByName = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: "User not found" });
   }
 
-  res.status(200).json(user);
+  res.status(200).json({ data: user });
 });
 
 // @desc Create a new user
@@ -77,8 +77,8 @@ const createNewUser = asyncHandler(async (req, res) => {
 
   res.status(201).json({
     message: "User created successfully",
-    user: {
-      id: user._id,
+    data: {
+      userId: user._id,
       username: user.username,
       email: user.email,
     },
@@ -118,7 +118,7 @@ const updateUser = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     message: "User updated successfully",
-    user: updatedUser,
+    data: updatedUser,
   });
 });
 

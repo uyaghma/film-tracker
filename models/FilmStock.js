@@ -9,7 +9,7 @@ const filmStockSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  speed: {
+  iso: {
     type: String,
     required: true,
   },
@@ -18,10 +18,6 @@ const filmStockSchema = new mongoose.Schema({
     required: true,
   },
   format: {
-    type: String,
-    required: true,
-  },
-  frameSize: {
     type: String,
     required: true,
   },
