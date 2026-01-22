@@ -28,8 +28,8 @@ const getAllFilmStocks = asyncHandler(async (req, res) => {
     ];
   }
 
-  const filmStocks = (await FilmStock.find(query))
-    .toSorted({ brandName: 1, stockName: 1 })
+  const filmStocks = await FilmStock.find(query)
+    .sort({ brandName: 1, stockName: 1 })
     .lean();
 
   if (!filmStocks?.length) {

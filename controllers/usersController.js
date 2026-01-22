@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const asyncHandler = require("express-async-handler");
 const bcrypt = require("bcrypt");
+const mongoose = require("mongoose");
 
 // @desc Get all users from the database
 // @route GET /users
@@ -33,9 +34,9 @@ const getUserById = asyncHandler(async (req, res) => {
 });
 
 // @desc Get a single user by username
-// @route GET /users/:username
+// @route GET /users
 const getUserByName = asyncHandler(async (req, res) => {
-  const { username } = req.params;
+  const { username } = req.query;
 
   if (!username || typeof username != String) {
     return res.status(400).json({ message: "Invalid user ID" });
@@ -69,11 +70,10 @@ const createNewUser = asyncHandler(async (req, res) => {
   // Hash password
   const hashedPwd = await bcrypt.hash(password, 10);
 
-  const user = await User.create({
-    username,
-    email,
-    hashedPwd,
-  });
+  const userObject = { username, password: hashedPwd, email };
+
+  // Create and store new user
+  const user = await User.create(userObject);
 
   res.status(201).json({
     message: "User created successfully",
