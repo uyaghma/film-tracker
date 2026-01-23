@@ -28,8 +28,6 @@ app.use("/", require("./routes/root"));
 app.use("/users", require("./routes/userRoutes"));
 app.use("/rolls", require("./routes/rollRoutes"));
 app.use("/stocks", require("./routes/filmStockRoutes"));
-app.use("/cameras", require("./routes/cameraRoutes"));
-app.use("/lenses", require("./routes/lensRoutes"));
 
 app.all("/*splat", (req, res) => {
   res.status(404);
